@@ -1,0 +1,133 @@
+* { font-family: Arial, Helvetica, sans-serif; box-sizing: border-box; margin: 0; padding: 0; }
+
+body { 
+    background-color: #000; 
+    height: 100vh; width: 100vw;
+    display: flex; justify-content: center; align-items: center; 
+    overflow: hidden; color: white; 
+}
+
+/* --- КАСТОМНЫЙ СКРОЛЛБАР --- */
+.custom-scroll::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+    background: rgba(255, 0, 0, 0.05);
+    border-radius: 10px;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+    background: #ff0000;
+    border-radius: 10px;
+    box-shadow: 0 0 10px #ff0000;
+}
+
+.screen-border { 
+    position: fixed; top: 25px; left: 25px; right: 25px; bottom: 25px; 
+    border: 2px solid #ff0000; border-radius: 30px; 
+    box-shadow: 0 0 20px rgba(255, 0, 0, 0.4), inset 0 0 20px rgba(255, 0, 0, 0.4); 
+    pointer-events: none; z-index: 100; 
+}
+
+.top-header { position: absolute; top: 60px; width: 100%; text-align: center; z-index: 110; }
+.site-logo { 
+    display: inline-block; font-size: 3.5rem; color: #ff0000; 
+    text-shadow: 0 0 15px #ff0000; letter-spacing: 6px; font-weight: bold; 
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); cursor: pointer;
+}
+
+.white-glow { color: #fff !important; text-shadow: 0 0 10px #fff, 0 0 20px rgba(255, 255, 255, 0.5) !important; text-transform: uppercase; letter-spacing: 2px; }
+.shifted-up { margin-bottom: 50px !important; text-align: center; }
+
+/* ПАНЕЛЬ ПРОФИЛЯ В УГЛУ ЧАТА */
+.chat-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.user-corner-panel {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 15px;
+    border: 1px solid rgba(255, 0, 0, 0.3);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    background: rgba(255, 0, 0, 0.05);
+}
+
+.user-corner-panel:hover {
+    border-color: #ff0000;
+    box-shadow: 0 0 15px rgba(255, 0, 0, 0.4);
+    background: rgba(255, 0, 0, 0.1);
+}
+
+.status-indicator {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+.dot-green { background: #00ff00; box-shadow: 0 0 10px #00ff00; }
+.dot-orange { background: #ffaa00; box-shadow: 0 0 10px #ffaa00; }
+.dot-red { background: #ff0000; box-shadow: 0 0 10px #ff0000; }
+
+/* КНОПКИ */
+.btn-terminal { 
+    padding: 12px 25px; 
+    background: transparent; color: #fff; 
+    font-weight: bold; text-transform: uppercase; 
+    cursor: pointer; border-radius: 12px; 
+    transition: 0.3s ease; border: 1px solid #ff0000; outline: none;
+}
+.btn-terminal:hover { background: #ff0000; color: #000; box-shadow: 0 0 20px #ff0000; transform: translateY(-2px); }
+.btn-secondary { border-color: rgba(255, 255, 255, 0.5); color: rgba(255, 255, 255, 0.8); }
+.btn-secondary:hover { background: #fff; color: #000; border-color: #fff; box-shadow: 0 0 20px #fff; }
+
+/* ВВОД */
+.chat-input-row { width: 100%; display: flex; gap: 10px; align-items: center; }
+#userInput { flex: 1; }
+.btn-send { 
+    width: 50px; height: 44px; background: transparent; 
+    border: 1px solid #ff0000; color: #ff0000; 
+    border-radius: 10px; cursor: pointer; font-size: 1.2rem; transition: 0.3s; 
+}
+.btn-send:hover { background: #ff0000; color: #000; box-shadow: 0 0 15px #ff0000; }
+
+/* КОНТЕЙНЕРЫ */
+.content-wrapper { position: relative; display: flex; justify-content: center; align-items: center; width: 100%; height: 100%; }
+.view-container { 
+    position: absolute; display: none; flex-direction: column; align-items: center; 
+    opacity: 0; transform: translateY(20px); transition: 0.4s ease; 
+}
+.view-container.active { display: flex; opacity: 1; transform: translateY(0); }
+
+.terminal-box { width: 380px; padding: 35px; background: rgba(0, 0, 0, 0.9); border: 1px solid rgba(255, 0, 0, 0.7); border-radius: 20px; box-shadow: 0 0 25px rgba(255, 0, 0, 0.3); }
+.chat-box { width: 900px; padding: 35px; background: #000; border: 1px solid #ff0000; border-radius: 25px; }
+
+.chat-messages { width: 100%; height: 400px; overflow-y: auto; border: 1px solid rgba(255, 0, 0, 0.2); padding: 15px; margin-bottom: 20px; border-radius: 10px; }
+.message { margin-bottom: 12px; font-size: 0.95rem; border-left: 3px solid #ff0000; padding-left: 10px; word-wrap: break-word; }
+.msg-author { color: #ff0000; font-weight: bold; }
+.status-badge { font-size: 0.7rem; padding: 1px 6px; border: 1px solid; margin-left: 8px; border-radius: 4px; }
+
+/* КАСТОМНЫЙ СЕЛЕКТ */
+.custom-select { position: relative; width: 100%; margin-bottom: 5px; }
+.select-trigger { padding: 12px; background: #050000; border: 1px solid rgba(255, 0, 0, 0.5); border-radius: 10px; cursor: pointer; display: flex; justify-content: space-between; }
+.select-options { position: absolute; top: 110%; left: 0; width: 100%; background: #000; border: 1px solid #ff0000; border-radius: 10px; z-index: 200; overflow: hidden; max-height: 0; transition: 0.4s ease; }
+.custom-select.open .select-options { max-height: 200px; }
+.option { padding: 12px; cursor: pointer; font-size: 0.8rem; font-weight: bold; }
+.option:hover { background: rgba(255, 0, 0, 0.1); }
+
+.glow-green { color: #00ff00; } .glow-orange { color: #ffaa00; } .glow-red { color: #ff0000; }
+
+input, textarea { width: 100%; padding: 12px; background: #050000; border: 1px solid rgba(255, 0, 0, 0.5); border-radius: 10px; color: #fff; outline: none; margin-bottom: 5px; }
+.label-text { font-size: 0.7rem; color: #ff0000; margin-top: 10px; text-align: left; width: 100%; text-transform: uppercase; }
+.readonly-input { opacity: 0.6; cursor: not-allowed; }
+
+.exit-btn { width: 100%; margin-top: 20px; }
+.dots::after { content: ''; animation: loading 1.5s infinite; }
+@keyframes loading { 0% { content: '.'; } 33% { content: '..'; } 66% { content: '...'; } }

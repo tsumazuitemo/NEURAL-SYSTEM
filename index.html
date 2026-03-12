@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neural System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="screen-border"></div>
+
+    <header class="top-header">
+        <h1 class="site-logo">NEURAL SYSTEM</h1>
+    </header>
+
+    <div class="content-wrapper">
+        
+        <main class="view-container active" id="mainMenu">
+            <div class="status-text white-glow shifted-up">Вход в систему<span class="dots"></span></div>
+            <div class="auth-buttons-horizontal">
+                <button class="btn-terminal btn-primary" onclick="switchView('loginForm')">Войти</button>
+                <button class="btn-terminal btn-primary" onclick="switchView('registerForm')">Регистрация</button>
+            </div>
+        </main>
+
+        <div class="view-container terminal-box" id="loginForm">
+            <h2 class="form-title white-glow">ВХОД</h2>
+            <div class="input-group-terminal">
+                <input type="text" id="loginUser" placeholder="@username" autocomplete="off">
+                <input type="password" id="loginPass" placeholder="Пароль">
+            </div>
+            <div id="loginError" class="error-text"></div>
+            <div class="auth-buttons-vertical">
+                <button class="btn-terminal btn-action" onclick="handleLogin()">ВХОД</button>
+                <button class="btn-terminal btn-secondary" onclick="switchView('mainMenu')">НАЗАД</button>
+            </div>
+        </div>
+
+        <div class="view-container terminal-box" id="registerForm">
+            <h2 class="form-title white-glow">РЕГИСТРАЦИЯ</h2>
+            <div class="input-group-terminal">
+                <input type="text" id="regUser" placeholder="@username (для входа)" autocomplete="off">
+                <input type="text" id="regNick" placeholder="@nickname (в чате)">
+                <input type="password" id="regPass" placeholder="Пароль (мин. 8 симв.)">
+            </div>
+            <div id="regError" class="error-text"></div>
+            <div class="auth-buttons-vertical">
+                <button class="btn-terminal btn-action" onclick="handleRegister()">СОЗДАТЬ</button>
+                <button class="btn-terminal btn-secondary" onclick="switchView('mainMenu')">НАЗАД</button>
+            </div>
+        </div>
+
+        <div class="view-container chat-box" id="chatView">
+            <div class="chat-header">
+                <h2 class="form-title white-glow">TERMINAL_CHAT</h2>
+                <div class="user-corner-panel" onclick="openSettings()">
+                    <span class="corner-nick" id="profileBtn">@User</span>
+                    <div class="status-indicator" id="statusDot"></div>
+                </div>
+            </div>
+            <div class="chat-messages custom-scroll" id="chatMessages"></div>
+            
+            <div class="chat-input-row">
+                <input type="text" id="userInput" placeholder="Введите сообщение..." autocomplete="off">
+                <button class="btn-send" onclick="sendMessage()">></button>
+            </div>
+            <button class="btn-terminal btn-secondary exit-btn" onclick="logout()">ВЫЙТИ ИЗ СИСТЕМЫ</button>
+        </div>
+
+        <div class="view-container terminal-box" id="settingsView">
+            <h2 class="form-title white-glow">USER_PROFILE</h2>
+            <div class="input-group-terminal">
+                <label class="label-text">USERNAME (ID)</label>
+                <input type="text" id="editUser" readonly class="readonly-input">
+                
+                <label class="label-text">NICKNAME</label>
+                <input type="text" id="editNick">
+                
+                <label class="label-text">STATUS</label>
+                <div class="custom-select" id="statusSelect">
+                    <div class="select-trigger" onclick="toggleStatusMenu()">
+                        <span id="selectedStatus">Жив</span>
+                        <span class="arrow">▼</span>
+                    </div>
+                    <div class="select-options" id="statusOptions">
+                        <div class="option glow-green" onclick="selectStatus('Жив')">Жив</div>
+                        <div class="option glow-orange" onclick="selectStatus('Разлагается')">Разлагается</div>
+                        <div class="option glow-red" onclick="selectStatus('Мертв')">Мертв</div>
+                    </div>
+                </div>
+
+                <label class="label-text">ABOUT</label>
+                <textarea id="editAbout"></textarea>
+            </div>
+            <div class="auth-buttons-vertical">
+                <button class="btn-terminal btn-action" onclick="saveSettings()">СОХРАНИТЬ</button>
+                <button class="btn-terminal btn-secondary" onclick="switchView('chatView')">ЗАКРЫТЬ</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
